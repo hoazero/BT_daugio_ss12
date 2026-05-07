@@ -82,7 +82,6 @@ END $$
 
 DELIMITER ;
 
--- Gọi procedure
 CALL GetStudentsIT();
 
 -- phần B
@@ -155,12 +154,10 @@ CREATE PROCEDURE UpdateScoreITDB(
 )
 BEGIN
 
-    -- Nếu điểm > 10 thì gán lại = 10
     IF inoutNewScore > 10 THEN
         SET inoutNewScore = 10;
     END IF;
 
-    -- Cập nhật thông qua VIEW
     UPDATE ViewITEnrollmentDB
     SET Score = inoutNewScore
     WHERE StudentID = varStudentID;
@@ -169,14 +166,10 @@ END $$
 
 DELIMITER ;
 
--- Khai báo biến session
 SET @newScore = 11;
 
--- Gọi procedure
 CALL UpdateScoreITDB('S00001', @newScore);
 
--- Hiển thị giá trị sau khi cập nhật
 SELECT @newScore AS FinalScore;
 
--- Kiểm tra dữ liệu trong VIEW
 SELECT * FROM ViewITEnrollmentDB;
